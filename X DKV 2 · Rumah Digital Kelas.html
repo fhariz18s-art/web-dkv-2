@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X DKV 2 · Rumah Digital Kelas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e4;--card:#fffaf0;--ink:#26301f;--mut:#667058;--line:#e3dbc4;--sage:#7d9b76;--sage2:#dfe8d6;--deep:#4a6847;--on:#fff;--bad:#a84a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161c14;--card:#1f271c;--ink:#eef0e2;--mut:#a3ae98;--line:#2e3a2a;--sage:#9ab792;--sage2:#2a3727;--deep:#b6d1ad;--on:#16200f;--bad:#e59a8a}}
+:root[data-theme="dark"]{--bg:#161c14;--card:#1f271c;--ink:#eef0e2;--mut:#a3ae98;--line:#2e3a2a;--sage:#9ab792;--sage2:#2a3727;--deep:#b6d1ad;--on:#16200f;--bad:#e59a8a}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:21}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.top{display:flex;align-items:center;gap:10px;height:58px}
+.top b{font:700 20px Fraunces,serif;color:var(--deep);margin-right:auto}
+.ib{border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:17px}
+.badge{font-size:13px;font-weight:600;background:var(--sage2);color:var(--deep);padding:4px 12px;border-radius:99px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+.tab,.chip{font:600 14px Figtree,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true],.chip[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+main{padding:28px 0 60px}
+.p{display:none;animation:up .5s both}.p.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+h2{font-size:clamp(24px,5vw,32px);margin-bottom:6px}.sub{color:var(--mut);margin:0 0 18px}
+.hero{padding:30px 0 10px}.hero h1{font-size:clamp(48px,13vw,100px);color:var(--deep);letter-spacing:-.02em}
+.tag{display:inline-block;background:var(--sage2);color:var(--deep);padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.c:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0001;border-color:var(--sage)}
+.c small{display:block;color:var(--mut);font-size:13px}.big{font:700 clamp(28px,7vw,40px) Fraunces,serif;color:var(--deep)}
+.bar,.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.fm{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}.fm .btn{grid-column:1/-1}
+.btn{border:0;background:var(--deep);color:var(--on);padding:10px 18px;border-radius:99px;font:600 15px Figtree,sans-serif;cursor:pointer}
+.btn.g{background:var(--sage2);color:var(--deep)}.del{background:none;border:0;color:var(--bad);cursor:pointer;font-size:15px;padding:4px}
+.sc{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}th{color:var(--mut);font-weight:500;font-size:13px}
+tr.now td{background:var(--sage2);font-weight:600}
+.in{color:var(--deep);font-weight:600}.out{color:var(--bad);font-weight:600}
+.note{color:var(--mut);font-size:14px;margin:0 0 14px}.hide{display:none!important}
+#md{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}#md.on{display:flex}.box{background:var(--card);border-radius:18px;padding:22px;max-width:360px;width:100%}.box p{margin:6px 0 12px;color:var(--mut)}.box input{width:100%;margin-bottom:10px}.err{color:var(--bad);font-size:14px;min-height:20px}#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:var(--on);padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;display:none}
+footer{border-top:1px solid var(--line);background:var(--card);padding:24px 0;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w top"><b>X DKV 2</b><span class="badge" id="bd">Mode lihat</span><button class="btn g" id="lg" style="padding:8px 14px;font-size:14px">Login admin</button><button class="ib" id="th" aria-label="Ganti mode terang atau gelap">◐</button></div>
+<div class="tabs" role="tablist" id="tb"></div></header>
+<main><div class="w">
+<section class="p on" id="p-home"><div class="hero"><span class="tag">SMKN 4 Batam · 2026/2027</span><h1>X DKV 2</h1><p class="sub">Keluarga cemara dan solid. Wali kelas: Rizka Septialis, S.Pd</p></div>
+<div class="grid" id="st"></div><p class="note" style="margin-top:14px" id="hint"></p></section>
+<section class="p" id="p-sis"><h2>Data siswa</h2><p class="sub">Semua orang bisa melihat. Hanya admin yang bisa mengubah.</p>
+<div class="fm adm" id="fs"><input id="n_n" placeholder="Nama lengkap"><input id="n_i" placeholder="NISN"><select id="n_g"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select><select id="n_a"><option>Islam</option><option>Kristen</option><option>Buddha</option><option>Hindu</option><option>Katolik</option></select><input id="n_s" placeholder="Asal SMP"><input id="n_c" placeholder="Cita-cita"><input id="n_h" placeholder="Hobi"><input id="n_p" placeholder="Hewan favorit"><button class="btn" id="ad">+ Tambah siswa</button></div>
+<div class="bar"><input type="search" id="q" placeholder="Cari nama atau NISN" aria-label="Cari siswa" style="flex:1;min-width:200px"></div>
+<div class="sc"><table><thead><tr><th>No</th><th>Nama</th><th>NISN</th><th>L/P</th><th>Agama</th><th>Asal SMP</th><th>Cita-cita</th><th>Hobi</th><th>Hewan</th><th></th></tr></thead><tbody id="tbs"></tbody></table></div></section>
+<section class="p" id="p-abs"><h2>Absensi</h2><p class="sub">Pilih tanggal untuk melihat atau mengisi absensi.</p>
+<div class="row"><input type="date" id="dt"><span class="adm row" style="margin:0"><button class="btn g" data-all="H">Semua hadir</button><button class="btn g" data-all="I">Semua izin</button><button class="btn g" data-all="S">Semua sakit</button><button class="btn g" data-all="A">Semua alpha</button></span></div>
+<div class="grid" id="rk" style="margin-bottom:14px"></div>
+<div class="sc"><table><thead><tr><th>No</th><th>Nama</th><th>Status</th></tr></thead><tbody id="tba"></tbody></table></div></section>
+<section class="p" id="p-str"><h2>Struktur kelas</h2><p class="sub">Pengurus X DKV 2.</p>
+<div class="row adm"><input id="s_r" placeholder="Jabatan"><input id="s_n" placeholder="Nama siswa"><button class="btn" id="sa">+ Tambah</button></div>
+<div class="grid" id="sk"></div></section>
+<section class="p" id="p-jdw"><h2>Jadwal pelajaran</h2><p class="sub">Pelajaran yang sedang berlangsung ditandai otomatis.</p>
+<div class="row" id="wk"></div><div class="row" id="dy"></div>
+<div class="fm adm" id="fj"><input type="time" id="j_s"><input type="time" id="j_e"><input id="j_m" placeholder="Mata pelajaran"><input id="j_g" placeholder="Guru (opsional)"><button class="btn" id="ja">+ Tambah ke jadwal</button></div>
+<div class="sc"><table><thead><tr><th>Waktu</th><th>Pelajaran</th><th>Guru</th><th></th></tr></thead><tbody id="tj"></tbody></table></div></section>
+<section class="p" id="p-kas"><h2>Uang kas</h2><p class="sub">Iuran Rp5.000 per orang, 35 murid.</p>
+<div class="grid" id="ks" style="margin-bottom:14px"></div>
+<div class="fm adm"><input id="k_k" placeholder="Keterangan"><select id="k_j"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select><input id="k_n" type="number" min="0" placeholder="Jumlah (Rp)"><button class="btn" id="ka">+ Tambah transaksi</button></div>
+<div class="sc"><table><thead><tr><th>No</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th><th></th></tr></thead><tbody id="tk"></tbody></table></div></section>
+</div></main>
+<div id="md" role="dialog" aria-modal="true"><div class="box" id="bx"></div></div><div id="ts" role="status"></div>
+<footer><b style="font-family:Fraunces,serif;color:var(--deep)">X DKV 2</b><br>SMKN 4 Batam · 2026/2027</footer>
+<script>
+var RAW="0107458013|Adara Nurfiansyah|I|P|Menggambar|Pengusaha|SMPN 3 Batam|Kucing\n0112079348|Aditya Alfhariz|I|L|Main game|Pengusaha|SMP 25 Batam|Kucing\n0106097936|Aisyatul Ramadhaniah S.|I|P|Make up|Pengusaha butik + MUA|SMPN 47 Batam|-\n0105327300|Angelyn Natasya T.|K|P|Badminton dan menggambar|Wedding photographer / Tokutei Ginou|SMPN 57 Batam|Doberman, German Shepherd\n0106848071|Avara Mohana S. A.|I|P|Voli|Welder|MTsN 2 Batam|-\n0106838256|Artika Sari Devi|I|P|Berenang|Dokter|SMPN 20 Batam|Kuda, Hamster\n3116456052|Celline|I|P|Menggambar|Dokter|SMPN 25 Batam|Kucing\n0101843061|Dimas Firmansyah R.|I|L|Voli|Pengusaha|SMPN 41 Batam|Kucing\n0111233075|Fatan Ruzain|I|L|Menggambar|Business man|SMPN 25 Batam|Buaya\n0104130008|Gracia Laura Ardian|I|P|Menggambar|Illustrator animasi|SMPN 47 Batam|Kucing Siam\n0106233419|Henokh Valentino P.|K|L|-|-|-|Kucing\n0112713444|Hirma Malini|I|P|Menulis|Pengusaha|SMP NWDI Batam|Kucing\n0108539845|Jeck Lison|B|L|Menggambar|Pengusaha|SMPN 25 Batam|Hamster, anjing, babi, kelinci, kucing\n0103453567|Lenni Agustina B. S.|K|P|Make up|Salon owner|SMPN 25 Batam|Anjing\n0111447002|Livi Anggelia Liu|B|P|Menggambar|Animator / illustrator / fotografi|SMPN 25 Batam|Hamster\n0116000280|Kyara Raysa H.|K|P|Menggambar|Ilustrator|SMP Teramia|Kucing\n0096907866|Khairani Nabila Puteri|I|P|Dengar musik|Jadi orang sukses|SMPN 25 Batam|Corydoras\n0102659405|Mohammad Al Raja B.|I|L|-|-|-|Kucing\n0109475641|Median Arya P. S.|I|L|Main game|Aviation-related|SMPN 25 Batam|Spotted seal\n3109240722|Mario Artha Putra L. T.|K|L|Nonton film|Pengusaha|SMP 25 Batam|Ayam\n0106298674|Muhammad Rafi Nasution|I|L|Basket|Jadi orang sukses|SMP IT Nurul Muhajirin|Kucing\n0102724137|Muhammad Azhar Firdaus B. A.|I|L|-|-|-|-\n0102912417|Muhammad Farrel Ferdian|I|L|Main game|Art director / movie director / cinematographer|SMPN 3 Batam|Wombat\n0107464648|Nabilla Dwi Febriana|I|P|Apa aja|Pengusaha|SMPN 41 Batam|Kucing\n0113889239|Nabila Putri Rizana|I|P|Berenang|Pengusaha|Al Hikmah Putri|Kupu-kupu\n0112185977|Rafida Ramtia Johor|I|P|Masak|Apa saja, yang penting halal|SMPN 20 Batam|Capybara\n0104660750|Rednia Siburian|K|P|-|-|-|Panda\n3099748867|Sevira Sudrajat|I|P|Masak|Kerja di Jepang|SMPN 56 Batam|Monyet\n0106465494|Siti Nurasyfa N. P.|I|P|Menggambar|Desainer busana|SMPN 25 Batam|Anjing\n3093236819|Syasya Dianti Husodo|I|P|-|-|-|Kucing\n0103526319|Pahirah Aulia Ramadani|I|P|Main game dan menggambar|Artist / pelukis|El-Yasin|Rubah merah\n0108594055|Yusuf Putra Abdillah S.|I|L|Mengaji|Investor|Ponpes Daarul Hikam|Ayam\n0112622893|Mavi Marmara|I|L|Olahraga|Arsitek|SMPN 20 Batam|Kucing\n0102927483|Nabilla|I|P|Olahraga|PT Freeport|SMPN 3 Batam|Kelinci\n0108096030|Sandyka Amos Manik|K|L|Running|Atlet|SMP 57 Batam|Singa";
+var ST0=[["Wali kelas","Rizka Septialis, S.Pd"],["Ketua kelas","Mavi Marmara"],["Wakil ketua","Khairani Nabila Puteri"],["Sekretaris 1","Syasya Dianti Husodo"],["Sekretaris 2","Nabila Putri Rizana"],["Bendahara 1","Avara Mohana S. A."],["Bendahara 2","Nabilla Dwi Febriana"],["Seksi keamanan","Angelyn Natasya T."],["Seksi keamanan","Kyara Raysa H."],["Seksi kebersihan","Rednia Siburian"],["Seksi kebersihan","Jeck Lison"]];
+var JR={Ganjil:{Senin:"07.00–07.40 Upacara;07.40–09.00 PPKn;09.00–11.20 PJOK;11.20–13.30 SBDY;13.30–15.30 Agama",Selasa:"07.00–09.40 MTK;10.00–11.20 SI;11.20–12.00 BK;12.50–15.30 BINDO",Rabu:"07.00–08.20 SBDY;08.20–10.40 BING;10.40–12.00 PPKn;12.50–14.50 PJOK;14.50–15.30 Pramuka",Kamis:"07.00–07.40 Senam;07.40–10.40 MTK;10.40–13.30 Agama;13.30–15.30 BING",Jumat:"07.00–07.40 BP;07.40–09.00 BING;09.00–12.00 BINDO"},Genap:{Senin:"07.00–07.40 Upacara;07.40–09.40 IPAS;10.00–12.00 Infor;12.50–15.30 DDPK",Selasa:"07.00–09.40 Infor;10.00–12.00 IPAS;12.50–15.30 DDPK",Rabu:"07.00–09.00 IPAS;09.00–10.40 KKA;10.40–14.50 DDPK;14.50–15.30 Pramuka",Kamis:"07.00–07.40 Senam;07.40–09.00 SI;09.00–09.40 Wali kelas;10.00–14.10 DDPK;14.10–15.30 KKA",Jumat:"07.00–07.40 BP;07.40–09.40 DDPK;10.00–12.00 IPAS"}};
+var AG={I:"Islam",K:"Kristen",B:"Buddha"},GN={L:"Laki-laki",P:"Perempuan"},DY=["Senin","Selasa","Rabu","Kamis","Jumat"];
+function dash(v){return v&&v!=="-"?v:""}
+function seed(){
+  var j={};Object.keys(JR).forEach(function(w){j[w]={};DY.forEach(function(d){j[w][d]=(JR[w][d]||"").split(";").filter(Boolean).map(function(r){var m=r.match(/^(\d\d)\.(\d\d)–(\d\d)\.(\d\d) (.*)$/);return{s:m[1]+":"+m[2],e:m[3]+":"+m[4],m:m[5],g:""}})})});
+  return{v:1,students:RAW.split("\n").map(function(r){var a=r.split("|");return{i:a[0],n:a[1],a:AG[a[2]],g:GN[a[3]],h:dash(a[4]),c:dash(a[5]),s:dash(a[6]),p:dash(a[7])}}),absen:{},struktur:ST0,jadwal:j,kas:[{k:"Iuran kas September (35 × Rp5.000)",j:"in",n:175000}]};
+}
+var HASH="1405286cabc5c5a0c22481a40d28061e917acdbd0bb6ca68244be54af712d11c",isOwner=false,logged=false;
+var D=seed(),admin=false,ref=null,tab="home",wk="Ganjil",dy=DY[Math.max(0,Math.min(4,new Date().getDay()-1))],Q="";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return "Rp"+Number(n).toLocaleString("id-ID")}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function save(){if(admin&&ref){ref.set({json:JSON.stringify(D)}).catch(function(e){toast("Gagal menyimpan: "+(e&&e.message||e))})}draw()}
+// theme
+var root=document.documentElement;
+$("th").onclick=function(){var d=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");root.setAttribute("data-theme",d==="dark"?"light":"dark")};
+// tabs
+var TB=[["home","Beranda"],["sis","Data Siswa"],["abs","Absensi"],["str","Struktur"],["jdw","Jadwal"],["kas","Uang Kas"]];
+function drawTabs(){$("tb").innerHTML=TB.map(function(t){return '<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+t[1]+'</button>'}).join("");
+  document.querySelectorAll(".p").forEach(function(p){p.classList.toggle("on",p.id==="p-"+tab)})}
+$("tb").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;drawTabs();scrollTo({top:0})};
+function chips(el,list,cur,fn){el.innerHTML="";list.forEach(function(x){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=x;b.setAttribute("aria-pressed",x===cur);b.onclick=function(){fn(x)};el.appendChild(b)})}
+function saldo(){var i=0,o=0;D.kas.forEach(function(k){if(k.j==="in")i+=k.n;else o+=k.n});return[i,o,i-o]}
+function draw(){
+  document.querySelectorAll(".adm").forEach(function(e){e.classList.toggle("hide",!admin)});
+  $("bd").textContent=admin?"Mode admin":"Mode lihat";
+  $("hint").textContent=admin?"Kamu admin: perubahan langsung tersimpan dan terlihat semua orang.":"Semua orang bisa melihat halaman ini. Hanya admin yang bisa mengubah data (tombol Login admin di atas).";
+  var s=saldo();$("st").innerHTML=[["Jumlah siswa",D.students.length],["Saldo kas",rp(s[2])],["Hari sekolah","5 (Senin–Jumat)"]].map(function(x){return '<div class="c"><small>'+x[0]+'</small><div class="big">'+esc(x[1])+'</div></div>'}).join("");
+  // siswa
+  var l=D.students.map(function(x,i){return[x,i]}).filter(function(p){return (p[0].n+" "+p[0].i).toLowerCase().indexOf(Q)>-1});
+  $("tbs").innerHTML=l.map(function(p,k){var x=p[0];return '<tr><td>'+(p[1]+1)+'</td><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.i)+'</td><td>'+(x.g==="Perempuan"?"P":"L")+'</td><td>'+esc(x.a)+'</td><td>'+esc(x.s||"—")+'</td><td>'+esc(x.c||"—")+'</td><td>'+esc(x.h||"—")+'</td><td>'+esc(x.p||"—")+'</td><td>'+(admin?'<button class="del" data-ds="'+p[1]+'" aria-label="Hapus">✕</button>':"")+'</td></tr>'}).join("")||'<tr><td colspan="10">Tidak ditemukan.</td></tr>';
+  // absensi
+  var dt=$("dt").value||today(),ab=D.absen[dt]||{},c={H:0,I:0,S:0,A:0},NM={H:"Hadir",I:"Izin",S:"Sakit",A:"Alpha"};
+  D.students.forEach(function(x){if(ab[x.i])c[ab[x.i]]++});
+  $("rk").innerHTML=Object.keys(c).map(function(k){return '<div class="c"><small>'+NM[k]+'</small><div class="big">'+c[k]+'</div></div>'}).join("");
+  $("tba").innerHTML=D.students.map(function(x,i){var v=ab[x.i]||"";var cell=admin?'<select data-ab="'+esc(x.i)+'"><option value="">—</option>'+Object.keys(NM).map(function(k){return '<option value="'+k+'"'+(v===k?" selected":"")+'>'+NM[k]+'</option>'}).join("")+'</select>':(v?NM[v]:"—");return '<tr><td>'+(i+1)+'</td><td>'+esc(x.n)+'</td><td>'+cell+'</td></tr>'}).join("");
+  // struktur
+  $("sk").innerHTML=D.struktur.map(function(r,i){return '<div class="c"><small>'+esc(r[0])+'</small><strong>'+esc(r[1])+'</strong>'+(admin?' <button class="del" data-ss="'+i+'" aria-label="Hapus">✕</button>':"")+'</div>'}).join("");
+  // jadwal
+  chips($("wk"),["Ganjil","Genap"],wk,function(x){wk=x;draw()});chips($("dy"),DY,dy,function(x){dy=x;draw()});
+  var now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),isT=DY[now.getDay()-1]===dy;
+  var rows=(D.jadwal[wk][dy]||[]).map(function(r,i){return[r,i]}).sort(function(a,b){return a[0].s<b[0].s?-1:1});
+  $("tj").innerHTML=rows.map(function(p){var r=p[0],on=isT&&hm>=r.s&&hm<r.e;return '<tr class="'+(on?"now":"")+'"><td>'+r.s+'–'+r.e+'</td><td>'+esc(r.m)+(on?" · berlangsung":"")+'</td><td>'+esc(r.g||"—")+'</td><td>'+(admin?'<button class="del" data-dj="'+p[1]+'" aria-label="Hapus">✕</button>':"")+'</td></tr>'}).join("")||'<tr><td colspan="4">Belum ada jadwal.</td></tr>';
+  // kas
+  $("ks").innerHTML=[["Total pemasukan",s[0]],["Total pengeluaran",s[1]],["Saldo",s[2]]].map(function(x){return '<div class="c"><small>'+x[0]+'</small><div class="big">'+rp(x[1])+'</div></div>'}).join("");
+  $("tk").innerHTML=D.kas.map(function(k,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(k.k)+'</td><td class="'+k.j+'">'+(k.j==="in"?"Masuk":"Keluar")+'</td><td>'+rp(k.n)+'</td><td>'+(admin?'<button class="del" data-dk="'+i+'" aria-label="Hapus">✕</button>':"")+'</td></tr>'}).join("");
+}
+$("q").oninput=function(e){Q=e.target.value.trim().toLowerCase();draw()};
+$("dt").value=today();$("dt").onchange=draw;
+function toast(m){var s=$("ts");s.textContent=m;s.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){s.style.display="none"},3500)}
+function closeM(){$("md").classList.remove("on")}
+function ask(m,cb){$("bx").innerHTML='<h3>Konfirmasi</h3><p>'+esc(m)+'</p><div class="row" style="margin:0"><button class="btn" id="y">Ya, hapus</button><button class="btn g" id="x">Batal</button></div>';$("md").classList.add("on");$("x").onclick=closeM;$("y").onclick=function(){closeM();cb()}}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function setAdmin(){admin=isOwner||logged;var b=$("lg");b.classList.toggle("hide",isOwner&&!logged);b.textContent=logged?"Keluar":"Login admin";draw()}
+$("lg").onclick=function(){if(logged){logged=false;try{sessionStorage.removeItem("adm")}catch(e){}setAdmin();return}
+  $("bx").innerHTML='<h3>Login admin</h3><p>Masukkan kata sandi admin kelas.</p><input type="password" id="pw" placeholder="Kata sandi" autocomplete="off"><div class="err" id="er"></div><div class="row" style="margin:0"><button class="btn" id="ok">Masuk</button><button class="btn g" id="x">Batal</button></div>';
+  $("md").classList.add("on");$("pw").focus();$("x").onclick=closeM;
+  function go(){sha($("pw").value).then(function(h){if(h===HASH){logged=true;try{sessionStorage.setItem("adm","1")}catch(e){}closeM();setAdmin();toast("Berhasil masuk sebagai admin")}else{$("er").textContent="Kata sandi salah."}})}
+  $("ok").onclick=go;$("pw").onkeydown=function(e){if(e.key==="Enter")go()}};
+$("md").onclick=function(e){if(e.target===$("md"))closeM()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+try{logged=sessionStorage.getItem("adm")==="1"}catch(e){}
+function V(i){return $(i).value.trim()}
+$("ad").onclick=function(){if(!V("n_n")||!V("n_i"))return toast("Isi nama dan NISN.");D.students.push({i:V("n_i"),n:V("n_n"),a:V("n_a")||"Islam",g:$("n_g").value,h:V("n_h"),c:V("n_c"),s:V("n_s"),p:V("n_p")});["n_n","n_i","n_h","n_c","n_s","n_p"].forEach(function(i){$(i).value=""});save()};
+$("sa").onclick=function(){if(!V("s_r")||!V("s_n"))return;D.struktur.push([V("s_r"),V("s_n")]);$("s_r").value=$("s_n").value="";save()};
+$("ja").onclick=function(){if(!$("j_s").value||!$("j_e").value||!V("j_m"))return toast("Isi jam mulai, jam selesai, dan pelajaran.");D.jadwal[wk][dy].push({s:$("j_s").value,e:$("j_e").value,m:V("j_m"),g:V("j_g")});$("j_m").value=$("j_g").value="";save()};
+$("ka").onclick=function(){var n=Number($("k_n").value);if(!V("k_k")||!(n>0))return toast("Isi keterangan dan jumlah.");D.kas.push({k:V("k_k"),j:$("k_j").value,n:n});$("k_k").value=$("k_n").value="";save()};
+document.addEventListener("click",function(e){var t=e.target,a;
+  if((a=t.closest("[data-ds]"))){ask("Hapus siswa ini?",function(){D.students.splice(+a.dataset.ds,1);save()})}
+  else if((a=t.closest("[data-ss]"))){D.struktur.splice(+a.dataset.ss,1);save()}
+  else if((a=t.closest("[data-dj]"))){D.jadwal[wk][dy].splice(+a.dataset.dj,1);save()}
+  else if((a=t.closest("[data-dk]"))){ask("Hapus transaksi ini?",function(){D.kas.splice(+a.dataset.dk,1);save()})}
+  else if((a=t.closest("[data-all]"))){var d=$("dt").value||today();D.absen[d]={};D.students.forEach(function(x){D.absen[d][x.i]=a.dataset.all});save()}});
+document.addEventListener("change",function(e){var a=e.target.closest("[data-ab]");if(!a)return;var d=$("dt").value||today();D.absen[d]=D.absen[d]||{};if(a.value)D.absen[d][a.dataset.ab]=a.value;else delete D.absen[d][a.dataset.ab];save()});
+drawTabs();setAdmin();
+// shared data
+(async function(){
+  try{
+    if(!(window.claude&&claude.use))return;
+    var user=await claude.use("user");isOwner=user?!!(await user.canEdit()):false;setAdmin();
+    var db=await claude.use("db");if(!db){draw();return}
+    ref=db.doc("kelas/data");
+    ref.onSnapshot(function(s){
+      if(s.exists){try{var d=JSON.parse(s.data().json);if(d&&d.students){D=d}}catch(e){}}
+      else if(admin){ref.set({json:JSON.stringify(D)}).catch(function(){})}
+      draw()},function(){draw()});
+    draw();
+  }catch(e){draw()}
+})();
+</script>
+</body>
+</html>
